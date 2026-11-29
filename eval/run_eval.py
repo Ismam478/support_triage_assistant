@@ -135,14 +135,13 @@ def eval_counts(rows, errors):
         counts["output_tokens"] += r["output_tokens"]
 
     counts["avg_rules_errors_per_question"] = counts["avg_rules_errors_per_question"] / len(rows) 
-    counts["avg_cost_per_question"] = ((0.05 * counts["input_tokens"]/100000) + (0.4 * counts["output_tokens"] / 1000000)) / len(rows)
+    counts["avg_cost_per_question"] = ((0.05 * counts["input_tokens"]/1000000) + (0.4 * counts["output_tokens"] / 10000000)) / len(rows)
 
     return counts
 
 
 if __name__ == "__main__":
     print(f"{'-'*15} Starting evaluation {'-'*15}")
-    rows = run_eval()
     rows, errors = run_eval()
     counts = eval_counts(rows, errors)
 
@@ -154,7 +153,7 @@ if __name__ == "__main__":
         print(f"Tech Category Accuracy: {counts['tech_category_accuracy']}/{counts['total_tech_questions']}")
         print(f"General Category Accuracy: {counts['general_category_accuracy']}/{counts['total_general_questions']}")
         print(f"Urgency Accuracy: {counts['urgency_accuracy']}/{counts['total_urgency_questions']}")
-        print(f"Tools Used Accuracy: {counts['tools_used_accuracy']}/{counts['total_expected_tools']}")
+        print(f"Tools Used Accuracy: {counts['tools_used_accuracy']}/{len(rows)}")
         print(f"Tricky Accuracy: {counts['tricky_accuracy']}/{counts['total_tricky_questions']}")
         print(f"Average Cost per Question: ${counts['avg_cost_per_question']:.6f}")
         print(f"Average Rules Errors per Question: {counts['avg_rules_errors_per_question']:.4f}")

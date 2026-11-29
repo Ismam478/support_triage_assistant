@@ -119,8 +119,14 @@ def if_tool_call(state:TicketSchema) -> Literal["tool_node", "facts"]:
 def specialist_node(state: TicketSchema):
 
     messages = current_ticket(state.messages)
-    tools = BILLING_TOOLS if state.category == "billing" else TOOLS_BOX
-    instructions = INSTRUCTIONS[state.category]
+    category = state.category
+    
+    if category == "billing":
+        tools = BILLING_TOOLS
+    if category == "tech" or category == "general":
+        tools = TOOLS_BOX
+    
+    instructions = INSTRUCTIONS[category]
 
     system = SystemMessage(
         content=f"{SPECIALIST_PROMPT}\n\nInstructions: {instructions}\nThe customer id is {state.customer_id}. "
