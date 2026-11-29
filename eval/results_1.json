@@ -1,0 +1,245 @@
+[
+    {
+        "id": 101,
+        "query": "Can I still cancel order A-1004? It has not shipped yet.",
+        "rules_error_count": 0,
+        "customer_id": "C003",
+        "expected_category": "billing",
+        "category": "billing",
+        "expected_urgency": "low",
+        "urgency": "low",
+        "expected_tools": [
+            "lookup_order"
+        ],
+        "tools_used": [
+            "lookup_order"
+        ],
+        "draft": "Hello,\n\nOrder A-1004 is currently in processing and has not shipped yet, so it can be cancelled. The total is $25, and a refund is eligible. A team member will follow up with you about the cancellation and refund.\n\nNovaGear Support",
+        "facts": [
+            "- Order ID: A-1004\n- Customer ID: C003\n- Date: 2026-11-16\n- Status: processing\n- Items: [{ name: 'NovaCase phone case', qty: 1, price: 25 }]\n- Total: 25\n- Charges: [25]\n- Refund eligible: True\n- Refund status: none\n- Tracking number: None\n- Estimated delivery: None\n- Note: Not shipped yet, can be cancelled"
+        ],
+        "tricky": false,
+        "llm_calls": 4,
+        "input_tokens": 1397,
+        "output_tokens": 459
+    },
+    {
+        "id": 102,
+        "query": "Has the refund for the item I sent back gone through yet?",
+        "rules_error_count": 0,
+        "customer_id": "C004",
+        "expected_category": "billing",
+        "category": "billing",
+        "expected_urgency": "low",
+        "urgency": "low",
+        "expected_tools": [
+            "list_orders"
+        ],
+        "tools_used": [
+            "list_orders",
+            "lookup_order",
+            "lookup_order"
+        ],
+        "draft": "Hello,\n\nA-1006 shows a pending refund for NovaCam webcam (59) with the note that it was cancelled by the customer and refund requested on 2026-11-06. A-1008 shows a completed refund for NovaMouse wireless (35) on 2026-11-03.\n\nA team member will follow up with you about the NovaCam refund status.\n\nNovaGear Support",
+        "facts": [
+            "- A-1006: refund_status = \"pending\"; refund_eligible = True; date = 2026-11-05; total = 59; items = NovaCam webcam (qty 1, price 59); note = \"Cancelled by customer 2026-11-06, refund requested 2026-11-06\"\n- A-1008: refund_status = \"completed\"; refund_eligible = False; date = 2026-10-20; total = 35; items = NovaMouse wireless (qty 1, price 35); note = \"Returned 2026-10-30, refund of 35 completed 2026-11-03\""
+        ],
+        "tricky": false,
+        "llm_calls": 5,
+        "input_tokens": 2151,
+        "output_tokens": 660
+    },
+    {
+        "id": 103,
+        "query": "I think order A-1001 was charged to my card but I never received an invoice.",
+        "rules_error_count": 0,
+        "customer_id": "C001",
+        "expected_category": "billing",
+        "category": "billing",
+        "expected_urgency": "low",
+        "urgency": "high",
+        "expected_tools": [
+            "lookup_order"
+        ],
+        "tools_used": [
+            "lookup_order"
+        ],
+        "draft": "Hello,\n\nWe see that order A-1001 was delivered and shows a total of $129 with no invoice on file. A team member will follow up to provide your invoice details.\n\nNovaGear Support",
+        "facts": [
+            "- order_id: A-1001\n- customer_id: C001\n- date: 2026-11-02\n- status: delivered\n- items: [{ name: 'NovaBuds Pro headphones', qty: 1, price: 129 }]\n- total: 129\n- charges: [129]\n- refund_eligible: True\n- refund_status: none\n- tracking_number: Not found: tracking_number\n- estimated_delivery: Not found: estimated_delivery\n- note: Delivered 2026-11-06\n- Not found: invoice"
+        ],
+        "tricky": false,
+        "llm_calls": 4,
+        "input_tokens": 1426,
+        "output_tokens": 400
+    },
+    {
+        "id": 104,
+        "query": "A payment of $79 left my account and I do not remember buying anything this week.",
+        "rules_error_count": 0,
+        "customer_id": "C002",
+        "expected_category": "billing",
+        "category": "billing",
+        "expected_urgency": "high",
+        "urgency": "high",
+        "expected_tools": [
+            "list_orders"
+        ],
+        "tools_used": [
+            "list_orders",
+            "lookup_order"
+        ],
+        "draft": "Hello,\n\nWe understand this is urgent. We see a charge of $79 for Order A-1003, which shipped and includes a NovaWatch band, totaling $79. The order shows as shipped with an estimated delivery of 2026-11-21. A team member will follow up with you about this charge and delivery details.\n\nNovaGear Support",
+        "facts": [
+            "- Order A-1003\n  - Date: 2026-11-14\n  - Status: shipped\n  - Total: 79\n  - Items: NovaWatch band x1 at 79\n  - Tracking number: NG-77120945\n  - Estimated delivery: 2026-11-21\n  - Refund eligible: Not applicable (refund_status: none)\n  - Note: Not found: There is an empty note field in the order data\n\n- Order A-1002\n  - Date: 2026-11-10\n  - Status: delivered\n  - Total: 49\n  - Items: Not specified in summary\n  - Refund eligible: Not specified\n  - Note: Not found: No additional notes provided"
+        ],
+        "tricky": true,
+        "llm_calls": 5,
+        "input_tokens": 2012,
+        "output_tokens": 557
+    },
+    {
+        "id": 105,
+        "query": "How do I update the app? I cannot find where to do it.",
+        "rules_error_count": 0,
+        "customer_id": "C002",
+        "expected_category": "tech",
+        "category": "tech",
+        "expected_urgency": "low",
+        "urgency": "low",
+        "expected_tools": [
+            "search_faq"
+        ],
+        "tools_used": [
+            "search_faq"
+        ],
+        "draft": "Hello,\n\nTo update the NovaGear app, please install the latest version, then restart your phone. If it crashes, clear the app cache in your phone settings and sign in again. If it still crashes, reinstall the app. If the app is slow or freezing, close other apps, ensure at least 500 MB of free storage, and update to the latest app version. Switching between Wi\u2011Fi and mobile data can help; if the problem remains, provide your phone model and app version.\n\nNovaGear Support",
+        "facts": [
+            "- Update the NovaGear app to the latest version, then restart your phone.\n- If the app still crashes, clear the app cache in your phone settings and sign in again.\n- If it keeps crashing after that, reinstall the app.\n- Your orders and account data are stored online and are not lost.\n- If the app is slow or freezing: close other apps, ensure at least 500 MB of free storage, and update to the latest app version.\n- Switching between Wi\u2011Fi and mobile data can help; if the problem remains, provide your phone model and app version."
+        ],
+        "tricky": false,
+        "llm_calls": 5,
+        "input_tokens": 2115,
+        "output_tokens": 971
+    },
+    {
+        "id": 106,
+        "query": "I typed the wrong password too many times and now I am locked out.",
+        "rules_error_count": 0,
+        "customer_id": "C003",
+        "expected_category": "tech",
+        "category": "tech",
+        "expected_urgency": "low",
+        "urgency": "low",
+        "expected_tools": [
+            "search_faq"
+        ],
+        "tools_used": [
+            "search_faq"
+        ],
+        "draft": "Hello,\n\nIf you see \"Account locked,\" you can wait 15 minutes and try again\u2014the lock is removed automatically after too many wrong attempts. To regain access, use Forgot password on the login screen. The reset link is valid for 30 minutes, and if you don\u2019t receive it, check your spam folder and request a new reset link.\n\nNovaGear Support",
+        "facts": [
+            "- Account lock scenario: If you see \"Account locked\", wait 15 minutes and try again; the lock is removed automatically after too many wrong attempts.\n- To regain access: Use Forgot password on the login screen.\n- Password reset link: The reset link is valid for 30 minutes.\n- If email not received: Check your spam folder, then request a new reset link."
+        ],
+        "tricky": false,
+        "llm_calls": 4,
+        "input_tokens": 1347,
+        "output_tokens": 1160
+    },
+    {
+        "id": 107,
+        "query": "The app keeps logging me out every few minutes.",
+        "rules_error_count": 0,
+        "customer_id": "C001",
+        "expected_category": "tech",
+        "category": "tech",
+        "expected_urgency": "low",
+        "urgency": "high",
+        "expected_tools": [
+            "search_faq"
+        ],
+        "tools_used": [
+            "search_faq"
+        ],
+        "draft": "Hello,\n\nWe understand this is urgent. The information available doesn\u2019t specify a cause for logout every few minutes. For related issues, please try updating the app to the latest version, restarting your device, clearing the app cache, and reinstalling if needed. If you encounter \u201cInvalid credentials\u201d or an account lock, follow the advised steps in those cases.\n\nA team member will follow up with you if more steps are needed.\n\nNovaGear Support",
+        "facts": [
+            "- Not found: Specific cause for frequent logout is not mentioned in the FAQ.\n- Not found: Steps tailored specifically to \"logout every few minutes\" are not in the FAQ.\n- Found: NovaGear Support FAQ \u2013 Login problems: If the app says 'Invalid credentials', use Forgot password. If you see 'Account locked', wait 15 minutes and try again; the lock is removed automatically after too many wrong attempts.\n- Found: NovaGear Support FAQ \u2013 App crashes on launch or login: Update the NovaGear app to the latest version, then restart your phone. If the app still crashes, clear the app cache in your phone settings and sign in again. If it keeps crashing after that, reinstall the app. Your orders and account data are stored online and are not lost."
+        ],
+        "tricky": true,
+        "llm_calls": 6,
+        "input_tokens": 2905,
+        "output_tokens": 1322
+    },
+    {
+        "id": 108,
+        "query": "Which payment methods do you accept?",
+        "rules_error_count": 0,
+        "customer_id": "C004",
+        "expected_category": "general",
+        "category": "general",
+        "expected_urgency": "low",
+        "urgency": "low",
+        "expected_tools": [
+            "search_faq"
+        ],
+        "tools_used": [
+            "search_faq"
+        ],
+        "draft": "Hello,\n\nWe accept Visa, Mastercard, and PayPal for payments. Payment is charged when you place the order, and we never store your full card number.\n\nNovaGear Support",
+        "facts": [
+            "- Payment methods accepted: Visa, Mastercard, and PayPal.\n- Payment is taken when you place the order.\n- We never store your full card number."
+        ],
+        "tricky": false,
+        "llm_calls": 4,
+        "input_tokens": 1241,
+        "output_tokens": 499
+    },
+    {
+        "id": 109,
+        "query": "How long does standard delivery usually take?",
+        "rules_error_count": 0,
+        "customer_id": "C001",
+        "expected_category": "general",
+        "category": "general",
+        "expected_urgency": "low",
+        "urgency": "low",
+        "expected_tools": [
+            "search_faq"
+        ],
+        "tools_used": [
+            "search_faq"
+        ],
+        "draft": "Hello,\n\nStandard delivery typically takes 5 to 7 business days. Orders ship within 2 business days, and once your order ships we email a tracking number you can use on the carrier\u2019s website. If a carrier delay occurs, the estimated delivery date is updated in your order.\n\nNovaGear Support",
+        "facts": [
+            "- Orders ship within 2 business days.\n- Standard delivery takes 5 to 7 business days.\n- When your order ships we email a tracking number that you can use on the carrier's website.\n- If an order is delayed by the carrier, the estimated delivery date is updated in your order."
+        ],
+        "tricky": true,
+        "llm_calls": 4,
+        "input_tokens": 1301,
+        "output_tokens": 357
+    },
+    {
+        "id": 110,
+        "query": "I write for a tech magazine and would like to talk to your press team.",
+        "rules_error_count": 0,
+        "customer_id": "C002",
+        "expected_category": "general",
+        "category": "general",
+        "expected_urgency": "low",
+        "urgency": "low",
+        "expected_tools": [
+            "search_faq"
+        ],
+        "tools_used": [
+            "search_faq"
+        ],
+        "draft": "Hello,\n\nWe don\u2019t have a direct press contact listed in this ticket, but we do respond to business inquiries within 2 working days. Our support team is available Monday to Saturday, 9:00 to 18:00 Bangladesh time (UTC+6). Messages sent outside these hours are answered the next working day.\n\nA team member will follow up with the appropriate contact if needed.\n\nNovaGear Support",
+        "facts": [
+            "- Customer ID: C002\n- Press inquiries: Not found: email address for the business team\n- Business inquiries response time: \"We reply to business inquiries within 2 working days.\"\n- Opening hours and contact: Our support team is available Monday to Saturday, 9:00 to 18:00 Bangladesh time (UTC+6). We are closed on Sundays and public holidays. Messages sent outside these hours are answered the next working day."
+        ],
+        "tricky": false,
+        "llm_calls": 4,
+        "input_tokens": 1324,
+        "output_tokens": 1176
+    }
+]

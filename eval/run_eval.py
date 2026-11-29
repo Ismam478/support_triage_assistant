@@ -1,19 +1,21 @@
+import sys, datetime
+from pathlib import Path
 from triage.graph import build_graph
 from triage.drafter import check_rules
 from langgraph.checkpoint.memory import InMemorySaver
 import json
 
 
-def load_questions():
-    with open("eval/holdout.json", "r") as f:
+def load_questions(path):
+    with open(path, "r") as f:
         questions = json.load(f)
     return questions
 
-def run_eval():
+def run_eval(path):
     checkpointer = InMemorySaver()
     app = build_graph(checkpointer=checkpointer)
 
-    questions = load_questions()
+    questions = load_questions(path)
 
     rows = []
     errors = []
@@ -135,14 +137,15 @@ def eval_counts(rows, errors):
         counts["output_tokens"] += r["output_tokens"]
 
     counts["avg_rules_errors_per_question"] = counts["avg_rules_errors_per_question"] / len(rows) 
-    counts["avg_cost_per_question"] = ((0.05 * counts["input_tokens"]/1000000) + (0.4 * counts["output_tokens"] / 10000000)) / len(rows)
+    counts["avg_cost_per_question"] = ((0.05 * counts["input_tokens"]/1000000) + (0.4 * counts["output_tokens"] / 1000000)) / len(rows)
 
     return counts
 
 
 if __name__ == "__main__":
+    path = sys.argv[1] if len(sys.argv) > 1 else "eval/questions.json"
     print(f"{'-'*15} Starting evaluation {'-'*15}")
-    rows, errors = run_eval()
+    rows, errors = run_eval(path)
     counts = eval_counts(rows, errors)
 
     try:
@@ -158,13 +161,14 @@ if __name__ == "__main__":
         print(f"Average Cost per Question: ${counts['avg_cost_per_question']:.6f}")
         print(f"Average Rules Errors per Question: {counts['avg_rules_errors_per_question']:.4f}")
 
+        out = Path("eval") / f"results_{Path(path).stem}_{datetime.datetime.now():%Y%m%d_%H%M}.json"
+        with open(out, "w") as f:
+            json.dump(rows, f, indent=4, default=str)
+        print(f"Results saved to {out}")
 
-        with open("eval/results_2.json", "w") as f:
-            json.dump(rows, f, indent=4)
-        print("Results saved to eval/results_2.json")
     
     except Exception as e:
-        with open("eval/results_2.json", "w") as f:
+        with open("eval/results_1.json", "w") as f:
                     json.dump(rows, f, indent=4)
-                    print("Results saved to eval/results_2.json")
+                    print("Results saved to eval/results_1.json")
         print(f"Error : {e}")

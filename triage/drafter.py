@@ -17,6 +17,8 @@ DRAFTER_PROMPT = """
                 - Mention only the orders that relate to the problem.
                 - If urgency is high, acknowledge that in the first sentence.
                 - Write money amounts with a $ sign, exactly as in the facts.
+                - Do not mention the tools, lookup, FAQ or our notes in the draft.
+                - Pick the order whose status matches what the customer describes (returned, cancelled, delayed)
 
                 Format: plain text of {MIN_WORDS} to {MAX_WORDS} words. Greeting ("Hello,"), two or three sentences on what we found, one sentence on what happens next, then the sign-off "NovaGear Support" on its own line. No subject line, bullet points, questions, or offers such as "I can" or "let us know".
 
@@ -40,6 +42,7 @@ FEEDBACK_PROMPT = """
                 - If urgency is high, acknowledge that in the first sentence.
                 - Write money amounts with a $ sign, exactly as in the facts.
                 - Keep consistent with facts.
+                - Do not mention the tools, lookup, FAQ or our notes in the draft.               
                 
                 Format: plain text of {MIN_WORDS} to {MAX_WORDS} words. Greeting ("Hello,"), two or three sentences on what we found, one sentence on what happens next, then the sign-off "NovaGear Support" on its own line. No subject line, bullet points, questions, or offers such as "I can" or "let us know".
 
@@ -98,6 +101,9 @@ def check_rules(draft: str, facts: list[str]) -> list[str]:
 
     if re.search(r"(\bC\d{3}\b)", draft):
         problems.append("Do not mention the csutomer id (C123) in the draft.")
+
+    if re.search(r"\b(not found|our notes|guidance|in our system|lookup|FAQ)\b", draft, re.IGNORECASE):
+        problems.append("Do not mention the tools, lookup, FAQ or our notes in the draft.")
         
 
     return problems

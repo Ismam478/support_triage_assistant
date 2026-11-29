@@ -16,14 +16,14 @@
             "lookup_order",
             "lookup_order"
         ],
-        "draft": "Hello,\n\nWe see that Order A-1002 was charged $49 twice on 2026-11-10, and the order is marked as delivered. A team member will review the duplicate charge and follow up regarding the refund eligibility for this order.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe see that Order A-1002 shows two charges of $49 on 2026-11-10, and it is refund eligible. A team member will follow up to process the refund and confirm the resolution.\n\nNovaGear Support",
         "facts": [
-            "- Order A-1002 | date: 2026-11-10 | status: delivered | total: 49 | charges: [49, 49] | refund_eligible: True | refund_status: none | note: Customer was charged twice on 2026-11-10\n- Order A-1003 | date: 2026-11-14 | status: shipped | total: 79 | charges: [79] | refund_eligible: False | refund_status: none | tracking_number: NG-77120945 | estimated_delivery: 2026-11-21"
+            "- Customer ID: C002\n- Order A-1002: date 2026-11-10; status delivered; total 49; items: NovaCharge 65W charger (qty 1, price 49); charges: [49, 49]; refund_eligible: True; refund_status: none; tracking_number: None; estimated_delivery: None; note: Customer was charged twice on 2026-11-10\n- Order A-1003: date 2026-11-14; status shipped; total 79; items: NovaWatch band (qty 1, price 79); charges: [79]; refund_eligible: False; refund_status: none; tracking_number: NG-77120945; estimated_delivery: 2026-11-21; note: "
         ],
         "tricky": false,
         "llm_calls": 5,
-        "input_tokens": 2379,
-        "output_tokens": 933
+        "input_tokens": 2159,
+        "output_tokens": 972
     },
     {
         "id": 2,
@@ -42,14 +42,14 @@
             "lookup_order",
             "lookup_order"
         ],
-        "draft": "Hello,\n\nWe found two orders related to your account. Order A-1004 is currently processing, with a total of $25 for the NovaCase phone case and a note that it has not shipped yet and can be cancelled. Order A-1005 was delivered on 2026-09-19 and is not eligible for a refund.\n\nA team member will follow up if you need help with cancelling A-1004 or any further questions about these orders.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe found two orders: A-1004 is currently in processing with a total of $25, and A-1005 was delivered on 2026-09-15 with a total of $199.\n\nA team member will follow up with you about any questions related to these orders.\n\nNovaGear Support",
         "facts": [
-            "- Order A-1004\n  - customer_id: C003\n  - date: 2026-11-16\n  - status: processing\n  - total: 25\n  - charges: [25]\n  - refund_eligible: True\n  - refund_status: none\n  - items: NovaCase phone case, qty: 1, price: 25\n  - tracking_number: None\n  - estimated_delivery: None\n  - note: Not shipped yet, can be cancelled\n\n- Order A-1005\n  - customer_id: C003\n  - date: 2026-09-15\n  - status: delivered\n  - total: 199\n  - charges: [199]\n  - refund_eligible: False\n  - refund_status: none\n  - items: NovaSpeaker Mini, qty: 1, price: 199\n  - tracking_number: None\n  - estimated_delivery: None\n  - note: Delivered 2026-09-19, outside the 30-day return window"
+            "- Order A-1004 | date 2026-11-16 | total 25 | status processing\n- Order A-1005 | date 2026-09-15 | total 199 | status delivered"
         ],
         "tricky": true,
         "llm_calls": 5,
-        "input_tokens": 2441,
-        "output_tokens": 945
+        "input_tokens": 2002,
+        "output_tokens": 736
     },
     {
         "id": 3,
@@ -67,14 +67,14 @@
             "list_orders",
             "lookup_order"
         ],
-        "draft": "Hello,\n\nWe see that Order A-1006 was cancelled by you and a refund is currently pending. The order shows a total of $59, and the refund has been requested on 2026-11-06.\n\nA team member will follow up if there are any updates on the refund status.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe see your order A-1006 was cancelled by you and a refund is currently pending. The order total is $59 and the refund is eligible. A refund has been requested on 2026-11-06, and it is currently pending.\n\nA team member will follow up with you about the refund status.\n\nNovaGear Support",
         "facts": [
-            "- Order ID: A-1006\n- Customer ID: C004\n- Order date: 2026-11-05\n- Status: cancelled\n- Total: 59\n- Charges: 59\n- Refund eligible: True\n- Refund status: pending\n- Note: Cancelled by customer 2026-11-06, refund requested 2026-11-06\n- Items: NovaCam webcam, qty 1, price 59\n- Tracking number: None\n- Estimated delivery: None"
+            "- customer_id: C004\n- order_id: A-1006\n- order_date: 2026-11-05\n- status: cancelled\n- total: 59\n- items: NovaCam webcam, qty 1, price 59\n- refund_eligible: True\n- refund_status: pending\n- note: Cancelled by customer 2026-11-06, refund requested 2026-11-06\n- tracking_number: Not found: tracking_number\n- estimated_delivery: Not found: estimated_delivery"
         ],
         "tricky": false,
         "llm_calls": 5,
-        "input_tokens": 2216,
-        "output_tokens": 968
+        "input_tokens": 1956,
+        "output_tokens": 896
     },
     {
         "id": 4,
@@ -91,14 +91,14 @@
         "tools_used": [
             "lookup_order"
         ],
-        "draft": "Hello,\n\nWe see that your order A-1007 is delayed and the carrier shows it is held at a hub. The tracking number is NG-77120311, and the estimated delivery date is 2026-11-24. The package includes a NovaDock hub and 2 USB-C cables with a total of $109, and it is not eligible for a refund.\n\nA team member will follow up with you about the status and any updates from the carrier.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe see that order A-1007 is delayed at the carrier hub, with an estimated delivery around 2026-11-24. The order includes a NovaDock hub and two USB-C cables for a total of $109, and it is not eligible for a refund at this time.\n\nA team member will follow up with you about the status and any updates.\n\nNovaGear Support",
         "facts": [
-            "- id: A-1007\n- customer_id: C001\n- date: 2026-11-12\n- status: delayed\n- items: \n  - name: NovaDock hub, qty: 1, price: 89\n  - name: USB-C cable, qty: 2, price: 10\n- total: 109\n- charges: [109]\n- refund_eligible: False\n- refund_status: none\n- tracking_number: NG-77120311\n- estimated_delivery: 2026-11-24\n- note: Delayed at carrier hub"
+            "- order_id: A-1007\n- customer_id: C001\n- date: 2026-11-12\n- status: delayed\n- items: \n  - name: NovaDock hub, qty: 1, price: 89\n  - name: USB-C cable, qty: 2, price: 10\n- total: 109\n- charges: [109]\n- refund_eligible: False\n- refund_status: none\n- tracking_number: NG-77120311\n- estimated_delivery: 2026-11-24\n- note: Delayed at carrier hub"
         ],
         "tricky": false,
         "llm_calls": 4,
-        "input_tokens": 1622,
-        "output_tokens": 403
+        "input_tokens": 1458,
+        "output_tokens": 449
     },
     {
         "id": 5,
@@ -117,14 +117,14 @@
             "lookup_order",
             "lookup_order"
         ],
-        "draft": "Hello,\n\nWe understand this is urgent. We found a charge for $199 on Order A-1005 for a NovaSpeaker Mini that was delivered on 2026-09-19. This order shows the charge of 199, and it is not marked refundable. A team member will follow up with you about this charge.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe see a $199 charge for Order A-1005 (NovaSpeaker Mini) dated 2026-09-15 that was delivered; the charge is listed as the total and is not eligible for a refund. A team member will follow up with you about this charge.\n\nNovaGear Support",
         "facts": [
-            "- Order A-1005: date 2026-09-15, total 199, status delivered, items: NovaSpeaker Mini (qty 1, price 199), charges: [199], refund_eligible: False, refund_status: none, note: Delivered 2026-09-19, outside the 30-day return window\n- Order A-1004: date 2026-11-16, total 25, status processing, items: NovaCase phone case (qty 1, price 25), charges: [25], refund_eligible: True, refund_status: none, note: Not shipped yet, can be cancelled"
+            "- Order ID: A-1005\n  - Date: 2026-09-15\n  - Status: delivered\n  - Items: NovaSpeaker Mini, qty 1, price 199\n  - Total: 199\n  - Charges: [199]\n  - Refund eligible: False\n  - Refund status: none\n  - Tracking number: Not provided\n  - Estimated delivery: Not provided\n  - Note: Delivered 2026-09-19, outside the 30-day return window\n\n- Order ID: A-1004\n  - Date: 2026-11-16\n  - Status: processing\n  - Items: NovaCase phone case, qty 1, price 25\n  - Total: 25\n  - Charges: [25]\n  - Refund eligible: True\n  - Refund status: none\n  - Tracking number: Not provided\n  - Estimated delivery: Not provided\n  - Note: Not shipped yet, can be cancelled\n\n- Customer ID: C003 (context for orders above)"
         ],
         "tricky": false,
         "llm_calls": 5,
-        "input_tokens": 2423,
-        "output_tokens": 960
+        "input_tokens": 2244,
+        "output_tokens": 1229
     },
     {
         "id": 6,
@@ -141,14 +141,14 @@
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nWe understand you\u2019re having trouble logging in. Here are steps that may help: from the login screen, tap Forgot password, enter your account email, and we\u2019ll send a reset link that is valid for 30 minutes. If the reset email doesn\u2019t arrive within 5 minutes, check your spam folder and request a new link. Also ensure the email address is typed correctly and Caps Lock is off. If you see \u201cInvalid credentials,\u201d use Forgot password. If you see \u201cAccount locked,\u201d wait 15 minutes and try again, as the lock is removed automatically after too many wrong attempts.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe can help with the login issue. If you forgot your password, open the login screen and tap Forgot password. Enter your account email and we will send a reset link that is valid for 30 minutes. If you don\u2019t receive the email within 5 minutes, check your spam folder and request a new link. Also, please verify your email is typed correctly and that Caps Lock is off. If you see \"Invalid credentials,\" use Forgot password. If you see \"Account locked,\" wait 15 minutes and try again.\n\nNovaGear Support",
         "facts": [
-            "- Reset process: Open the login screen and tap Forgot password. Enter your account email and we send a reset link that is valid for 30 minutes.\n- If the reset email does not arrive within 5 minutes, check your spam folder, then request a new link.\n- Login problems: Ensure the email address is typed correctly and Caps Lock is off.\n- If the app says \"Invalid credentials\", use Forgot password.\n- If you see \"Account locked\", wait 15 minutes and try again; the lock is removed automatically after too many wrong attempts."
+            "- Reset steps: Open the login screen and tap Forgot password. Enter your account email and we send a reset link that is valid for 30 minutes.\n- If the email does not arrive within 5 minutes: check your spam folder, then request a new link.\n- Additional login guidance: If you cannot log in, first check that your email address is typed correctly and that Caps Lock is off.\n- If the app shows \"Invalid credentials\": use Forgot password.\n- If the app shows \"Account locked\": wait 15 minutes and try again; the lock is removed automatically after too many wrong attempts."
         ],
         "tricky": false,
         "llm_calls": 4,
-        "input_tokens": 1472,
-        "output_tokens": 855
+        "input_tokens": 1380,
+        "output_tokens": 1305
     },
     {
         "id": 7,
@@ -165,14 +165,14 @@
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nWe understand this is urgent. The guidance we have for app crashes is: update the NovaGear app to the latest version, then restart your device. If it still crashes, clear the app cache in your phone settings and sign in again. If it keeps crashing after that, reinstall the app. Note that your orders and account data are stored online and are not lost. A team member will follow up if more information is needed.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe understand this is urgent. The information provided covers general steps for resolving app crashes, including updating to the latest version, restarting your device, clearing the app cache, signing in again, and, if needed, reinstalling. It also notes that orders and account data are stored online and not lost.\n\nA team member will follow up if more specific assistance is needed.\n\nNovaGear Support",
         "facts": [
-            "- Not found: order data for customer C002\n- App crash guidance (from FAQ): Update the NovaGear app to the latest version, then restart your device.\n- If the app still crashes: clear the app cache in your phone settings and sign in again.\n- If it keeps crashing after that: reinstall the app.\n- Not found: device model or app version information from the customer (FAQ suggests to provide these if problems persist, but not provided in ticket). \n- Note: Your orders and account data are stored online and are not lost."
+            "- Not found: order data\n- Guidance from FAQ: Update the NovaGear app to the latest version, then restart your phone.\n- If the app still crashes: clear the app cache in your phone settings and sign in again.\n- If it keeps crashing after that: reinstall the app.\n- Note: Your orders and account data are stored online and are not lost."
         ],
         "tricky": false,
         "llm_calls": 4,
-        "input_tokens": 1487,
-        "output_tokens": 1210
+        "input_tokens": 1344,
+        "output_tokens": 1225
     },
     {
         "id": 8,
@@ -189,14 +189,14 @@
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nWe see the app is slow or freezing when you scroll. We recommend trying these steps: close other apps, ensure at least 500 MB of free storage, update to the latest app version, and try switching between Wi\u2011Fi and mobile data. If the problem remains, please provide your phone model and app version so a team member can follow up.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe\u2019re looking into the slow performance and freezes you described. We don\u2019t have order information related to this issue, and no further details about a purchase are needed for this tech concern. Potential causes include background apps, storage, app version, and network.\n\nIf the issue persists, please share your phone model and app version so a team member can assist further.\n\nNovaGear Support",
         "facts": [
-            "- Not found: order data\n- App is slow or freezing: Close other apps\n- App is slow or freezing: Ensure at least 500 MB of free storage\n- App is slow or freezing: Update to the latest app version\n- App is slow or freezing: Switching between Wi-Fi and mobile data can help\n- If the problem remains: Provide phone model and app version"
+            "- Not found: relevant order data for this ticket (no order IDs provided and no order lookup performed).\n- Potential causes for slow performance or freezing when scrolling (per FAQ):\n  - Too many apps running in the background; close other apps.\n  - Insufficient storage: ensure at least 500 MB of free storage.\n  - App may be out of date: update to the latest app version.\n  - Network issue: try switching between Wi\u2011Fi and mobile data.\n- If the issue persists, collect and provide:\n  - Phone model\n  - App version"
         ],
         "tricky": false,
         "llm_calls": 4,
-        "input_tokens": 1435,
-        "output_tokens": 1480
+        "input_tokens": 1364,
+        "output_tokens": 1261
     },
     {
         "id": 9,
@@ -206,21 +206,21 @@
         "expected_category": "tech",
         "category": "tech",
         "expected_urgency": "low",
-        "urgency": "low",
+        "urgency": "high",
         "expected_tools": [
             "search_faq"
         ],
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nWe understand this is frustrating. We don\u2019t have an order to reference, but we can share how to reset your password: open the login screen and tap Forgot password, then enter your account email. If the reset link does not arrive within 5 minutes, check your spam folder and request a new link. The reset link is valid for 30 minutes.\n\nA team member will follow up if you need further assistance.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe see you\u2019re having trouble with the password reset email. The reset link is valid for 30 minutes, and if the email does not arrive within 5 minutes, please check your spam folder and then request a new link. Related steps include verifying your email address and ensuring Caps Lock is off when entering credentials.\n\nA team member will follow up to help get you back in.\n\nNovaGear Support",
         "facts": [
-            "- Not found: Order information for customer C004 (no order ID provided to lookup).\n- FAQ: Reset link is valid for 30 minutes.\n- FAQ: If the email does not arrive within 5 minutes, check your spam folder, then request a new link. \n- FAQ: To reset, open the login screen and tap Forgot password, enter your account email."
+            "- Not found: order information for customer C004\n- Reset link validity: 30 minutes\n- If email does not arrive within 5 minutes, check your spam folder, then request a new link\n- Related guidance: If you cannot log in, verify email address, ensure Caps Lock is off, and use Forgot password if credentials are invalid"
         ],
         "tricky": false,
         "llm_calls": 4,
-        "input_tokens": 1442,
-        "output_tokens": 1043
+        "input_tokens": 1330,
+        "output_tokens": 1285
     },
     {
         "id": 10,
@@ -235,14 +235,14 @@
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nWe understand this is urgent. We don\u2019t have any record of an email address change or related order details for your account in our system. A team member will follow up to investigate and assist with securing your account.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe understand this is urgent. We cannot locate any orders or timestamps related to your report based on the information available, and we don\u2019t have an audit log entry to reference here.\n\nA team member will follow up to review your account security and identify any changes to your email address.\n\nNovaGear Support",
         "facts": [
-            "- Customer ID: C001\n- Issue reported: \"Someone logged into my account and changed my email address.\"\n- Not found: Official order IDs for the customer\n- Not found: Order statuses, dates, or amounts related to this ticket\n- Not found: Any record of the email address change action in the system"
+            "- Not found: Order list for customer C001 (no order_id provided in ticket).\n- Not found: Specific order(s) affected by this issue (no relevant orders identified).\n- Not found: Timestamp of the email address change.\n- Not found: Audit log entry showing the email address change."
         ],
         "tricky": true,
         "llm_calls": 4,
-        "input_tokens": 1383,
-        "output_tokens": 926
+        "input_tokens": 1313,
+        "output_tokens": 1319
     },
     {
         "id": 11,
@@ -259,14 +259,14 @@
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nOur support team is available Monday to Saturday, 9:00 to 18:00 Bangladesh time (UTC+6). We are closed on Sundays and public holidays. Messages sent outside these hours are answered the next working day.\n\nNovaGear Support",
+        "draft": "Hello,\n\nOur support is available Monday to Saturday, 9:00 to 18:00 Bangladesh time (UTC+6). We are closed on Sundays and public holidays, and messages received outside these hours are answered the next working day.\n\nNovaGear Support",
         "facts": [
-            "- Support team hours: Monday to Saturday, 9:00 to 18:00 Bangladesh time (UTC+6).\n- We are closed on Sundays and public holidays.\n- Messages sent outside these hours are answered the next working day."
+            "- Support availability: Monday to Saturday, 9:00 to 18:00 Bangladesh time (UTC+6)\n- Closed on Sundays and public holidays\n- Messages outside these hours are answered the next working day"
         ],
         "tricky": false,
         "llm_calls": 4,
-        "input_tokens": 1362,
-        "output_tokens": 399
+        "input_tokens": 1254,
+        "output_tokens": 461
     },
     {
         "id": 12,
@@ -283,17 +283,16 @@
         "tools_used": [
             "search_faq",
             "search_faq",
-            "search_faq",
             "search_faq"
         ],
-        "draft": "Hello,\n\nWe don\u2019t have discount specifics for a 30-item bulk purchase listed. For business and bulk orders (20 or more items), please contact our business team by email; we reply to business inquiries within 2 working days.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe don\u2019t have a published discount or pricing tier for a 30-item bulk purchase. For orders of 20 or more items, reseller partnerships, or press inquiries, please contact our business team by email; we reply to business inquiries within 2 working days.\n\nNovaGear Support",
         "facts": [
-            "- Business and bulk orders: For orders of 20 or more items, reseller partnerships, or press inquiries, please contact our business team by email. We reply to business inquiries within 2 working days.\n- Not found: discount specifics for a 30-item bulk purchase."
+            "- Bulk orders (20+ items): \"For orders of 20 or more items, reseller partnerships, or press inquiries, please contact our business team by email. We reply to business inquiries within 2 working days.\"\n- Not found: any specific discount or pricing tier for a 30-item bulk purchase."
         ],
         "tricky": false,
         "llm_calls": 4,
-        "input_tokens": 1763,
-        "output_tokens": 1120
+        "input_tokens": 1556,
+        "output_tokens": 1118
     },
     {
         "id": 13,
@@ -310,14 +309,14 @@
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nYou can return unused items in their original packaging within 30 days of delivery for a refund. Opened items with defects can also be returned within 30 days. After we receive a returned item, the refund is sent to the original payment method within 5 to 7 business days.\n\nA team member will follow up if there\u2019s anything else you\u2019d like to know.\n\nNovaGear Support",
+        "draft": "Hello,\n\nYou can return unused items in their original packaging within 30 days of delivery for a refund. Opened items with defects can also be returned within 30 days. After we receive a return, the refund is sent to the original payment method within 5 to 7 business days. If your order was cancelled or there was a duplicate charge, refunds take 3 to 5 business days.\n\nNovaGear Support",
         "facts": [
-            "- You can return unused items in their original packaging within 30 days of delivery for a refund. Opened items with defects can also be returned within 30 days. Items older than 30 days cannot be returned but may be covered by warranty.\n- After we receive a returned item, the refund is sent to the original payment method within 5 to 7 business days. For cancelled orders and duplicate charges, refunds take 3 to 5 business days. Your bank may need extra time to show the money."
+            "- Return window: You can return unused items in their original packaging within 30 days of delivery for a refund. Opened items with defects can also be returned within 30 days. Items older than 30 days cannot be returned but may be covered by warranty.\n- Refund timing: After we receive a returned item, the refund is sent to the original payment method within 5 to 7 business days.\n- Exceptions: For cancelled orders and duplicate charges, refunds take 3 to 5 business days. Your bank may need extra time to show the money."
         ],
         "tricky": true,
         "llm_calls": 4,
-        "input_tokens": 1467,
-        "output_tokens": 742
+        "input_tokens": 1378,
+        "output_tokens": 700
     },
     {
         "id": 14,
@@ -332,14 +331,14 @@
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nWe\u2019re glad to hear you enjoyed the delivery experience. We couldn\u2019t locate any orders or order lookups for your account in our system, but we\u2019ll keep an eye out and assist if anything else comes up.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe\u2019re glad to hear you had a good experience with delivery. However, we can\u2019t locate any orders linked to your account to reference here. A team member will follow up to assist further.\n\nNovaGear Support",
         "facts": [
-            "- Not found: list_orders for customer C001\n- Not found: lookup_order for orders relevant to customer C001"
+            "- Not found: list_orders\n- Not found: lookup_order (for orders relevant to the ticket, customer_id C001)"
         ],
         "tricky": false,
-        "llm_calls": 5,
-        "input_tokens": 1892,
-        "output_tokens": 1073
+        "llm_calls": 4,
+        "input_tokens": 1252,
+        "output_tokens": 1205
     },
     {
         "id": 15,
@@ -356,13 +355,13 @@
         "tools_used": [
             "search_faq"
         ],
-        "draft": "Hello,\n\nWe\u2019re glad you asked. Our notes indicate not found: Canada-specific shipping availability. A team member will follow up with you about whether we can ship to Canada for your location.\n\nNovaGear Support",
+        "draft": "Hello,\n\nWe don\u2019t have a Canada shipping policy available in the details we have. Orders ship within 2 business days, and standard delivery takes 5 to 7 business days. When your order ships, we email a tracking number you can use on the carrier\u2019s website; if a carrier delays an order, the estimated delivery date is updated in your order.\n\nA team member will follow up if you need more specific information about Canada shipping.\n\nNovaGear Support",
         "facts": [
-            "- Shipping times and tracking: Orders ship within 2 business days. Standard delivery takes 5 to 7 business days. When your order ships we email a tracking number that you can use on the carrier's website. If an order is delayed by the carrier, the estimated delivery date is updated in your order.\n- Cancelling an order: You can cancel an order for a full refund while its status is Processing. Once the status is Shipped, the order can no longer be cancelled; you can return it after delivery instead.\n- Not found: Canada-specific shipping availability"
+            "- Not found: Canada shipping policy\n- Shipping times and tracking: Orders ship within 2 business days. Standard delivery takes 5 to 7 business days. When your order ships we email a tracking number that you can use on the carrier's website. If an order is delayed by the carrier, the estimated delivery date is updated in your order."
         ],
         "tricky": true,
         "llm_calls": 4,
-        "input_tokens": 1443,
-        "output_tokens": 1290
+        "input_tokens": 1289,
+        "output_tokens": 783
     }
 ]

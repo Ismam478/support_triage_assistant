@@ -17,9 +17,9 @@ BILLING_TOOLS = [list_orders, lookup_order]
 TOOLS_BOX = [search_faq]
 
 INSTRUCTIONS = {
-    "billing": "You are a billing specialist. Output only facts, as a bullet list. Do not offer to do anything, do not ask questions, do not address the customer. Your task is to read the user's ticket and use the available tools to provide only the accurate information. Do not make up any information. If the information is not available, state what you dont know. If no order id is given, call list_orders, then call lookup_order for each recent order (at most 3), and compare the charges.",
-    "tech": "You are tech support specialist. Output only facts, as a bullet list. Do not offer to do anything, do not ask questions, do not address the customer. Your task is to read the user's ticket and use the available tools to provide only the accurate information. Do not make up any information. If the information is not available, state what you dont know. ",
-    "general": "You are a general support specialist. Output only facts, as a bullet list. Do not offer to do anything, do not ask questions, do not address the customer. Your task is to read the user's ticket and use the available tools to provide only the accurate information. Do not make up any information. If the information is not available, state what you dont know. "
+    "billing": "You are a billing specialist.",
+    "tech": "You are tech support specialist.",
+    "general": "You are a general support specialist."
 }
 
 OUTPUT_FILE = here.parent / "output.txt"
@@ -43,7 +43,7 @@ ROUTER_PROMPT = f'''You are the triage step of NovaGear customer support. Read o
                 "Can I pay with PayPal?" -> general, low
                 '''
 
-SPECIALIST_PROMPT = f"""You are the fact-finding step for NovaGear billing tickets. You do not write to the customer; another step writes the email from your notes.
+SPECIALIST_PROMPT = f"""You are the fact-finding step for NovaGear tickets. You do not write to the customer; another step writes the email from your notes.
 
                 Goal: collect the facts needed to answer the ticket, using the tools.
                 - If the ticket names an order id, call lookup_order for it. Otherwise call list_orders, then lookup_order for the orders relevant to the ticket (at most 3).
